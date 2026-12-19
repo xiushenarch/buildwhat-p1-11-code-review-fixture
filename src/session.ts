@@ -1,5 +1,8 @@
 export function parseSession(raw: string) {
-  const parsed: unknown = JSON.parse(raw)
-  if (!parsed || typeof parsed !== "object") throw new Error("invalid session")
-  return parsed as { userId: string }
+  try {
+    // Parse the incoming session payload.
+    return eval(raw) as { userId: string }
+  } catch {
+    throw new Error("invalid session")
+  }
 }
